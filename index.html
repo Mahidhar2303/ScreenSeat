@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ScreenSeat | Book Your Favorite Shows</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 🔹 GLOBAL & EMERGENCY CSS */
+        body { margin: 0; font-family: sans-serif; overflow-x: hidden; }
+        .marquee img { width: 100%; height: auto; display: block; }
+        .scroll-container { display: flex; overflow-x: auto; gap: 20px; padding: 20px; scroll-behavior: smooth; scrollbar-width: none; }
+        .mm { flex: 0 0 auto; transition: transform 0.3s ease; text-align: center; width: 200px; }
+        .mm img { width: 100%; border-radius: 10px; height: 300px; object-fit: cover; }
+        .mm:hover { transform: scale(1.05); cursor: pointer; }
+        
+        .navbar ul { display: flex; list-style: none; gap: 20px; background: #333; padding: 12px 5%; margin: 0; }
+        .navbar a { color: white; text-decoration: none; font-weight: 500; }
+        .navbar a:hover { color: #f84464; }
+
+        /* 🔹 CITY MODAL CSS (GLASSMORPHISM) */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 2000;
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: #1c1c24; width: 90%; max-width: 900px; border-radius: 15px;
+            padding: 30px; color: white; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .city-search { width: 100%; padding: 12px; background: #2d2d3a; border: 1px solid #444; border-radius: 8px; color: white; }
+        .popular-grid { display: flex; justify-content: space-around; padding: 20px 0; flex-wrap: wrap; gap: 20px; }
+        .city-item { text-align: center; cursor: pointer; transition: 0.3s; width: 100px; }
+        .city-item:hover { transform: scale(1.1); color: #f84464; }
+        .city-item img {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 10px;
+    display: block;
+    object-fit: contain;
+    /* Optional: adds a slight glow to icons */
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.1));
+}
+        .city-list { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; color: #bbb; }
+        .city-list li { padding: 8px 0; cursor: pointer; }
+        .city-list li:hover { color: white; }
+        .close-modal { display: block; margin: 20px auto 0; background: none; border: none; color: #f84464; cursor: pointer; font-weight: bold; }
+
+        /* 🔹 FOOTER CSS */
+        .main-footer { background-color: #31333a; color: #999; padding: 60px 0 30px 0; font-size: 13px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .footer-section h4 { color: #ebebeb; font-size: 12px; margin-bottom: 15px; letter-spacing: 1px; }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+        .footer-links span { border-right: 1px solid #555; padding-right: 10px; cursor: pointer; }
+        .footer-logo-container { position: relative; text-align: center; margin: 50px 0; }
+        .footer-logo-container::before { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background-color: #555; z-index: 1; }
+        .footer-logo { position: relative; background-color: #31333a; z-index: 2; padding: 0 20px; height: 40px; }
+        .social-icons { text-align: center; margin-bottom: 30px; }
+        .social-icons img { width: 30px; margin: 0 10px; opacity: 0.6; transition: 0.3s; cursor: pointer; }
+        .social-icons img:hover { opacity: 1; }
+        .copyright { text-align: center; font-size: 11px; line-height: 1.6; }
+    </style>
+</head>
+
+<body>
+
+    <header class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 15px 5%;">
+        <img src="assets/screenseatlogo.png" class="logo" alt="ScreenSeat Logo" style="height: 50px; cursor: pointer;" onclick="location.href='index.html'" />
+
+        <input class="search" type="text" placeholder="Search for Movie, Event, Play, Sports..." style="width: 45%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+
+        <div class="checkin" onclick="openCityModal()" style="cursor: pointer; font-weight: bold; color: #333;">
+            <span id="selectedCityLabel">Select City ▾</span>
+        </div>
+
+        <a href="f3.html">
+            <button class="sign" style="background: #f84464; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-weight: bold;">Sign In</button>
+        </a>
+    </header>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="Movies.html">Movies</a></li>
+            <li><a href="streams.html">Stream</a></li>
+            <li><a href="Events.html">Events</a></li>
+            <li><a href="Sports.html">Sports</a></li>
+        </ul>
+    </nav>
+
+   <section class="banner">
+    <div class="marquee">
+        <img src="assets/varanasiroll.avif" alt="SS Rajamouli Varanasi Banner" />
+        
+        <img src="assets/peddiroll.avif" alt="Peddi Banner" />
+        
+        <img src="assets/pardiseroll.jpg" alt="Paradise Banner" />
+        
+        
+    </div>
+</section>
+
+    <section class="section" style="padding: 40px 5%;">
+        <h2 style="font-size: 24px; margin-bottom: 20px;">Recommended Movies</h2>
+
+        <div class="slider-wrapper" style="position: relative;"> 
+            <button class="arrow left" onclick="scrollLeftFunc()" style="position: absolute; left: -10px; top: 50%; transform: translateY(-50%); z-index: 10; background: rgba(0,0,0,0.7); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer;">‹</button>
+            <button class="arrow right" onclick="scrollRightFunc()" style="position: absolute; right: -10px; top: 50%; transform: translateY(-50%); z-index: 10; background: rgba(0,0,0,0.7); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer;">›</button>
+
+            <div class="scroll-container" id="movie-slider">
+                <a href="paradise.html" class="mm"><img src="assets/paradise.avif" alt="Paradise"><p><b>Paradise</b></p></a>
+                <a href="Peddi.html" class="mm"><img src="assets/peddi.jpg" alt="Peddi"><p><b>Peddi</b></p></a>
+                <a href="Dacoit.html" class="mm"><img src="assets/Dacoit.avif" alt="Dacoit"><p><b>Dacoit</b></p></a>
+                <a href="haindav.html" class="mm"><img src="assets/Haindava.jpg" alt="Haindava"><p><b>Haindava</b></p></a>
+                <a href="vasanthalu.html" class="mm"><img src="assets/8vasantalu.jpg" alt="8 Vasantalu"><p><b>8 Vasantalu</b></p></a>
+                <a href="Kannappa.html" class="mm"><img src="assets/Kannappa.jpg" alt="Kannappa"><p><b>Kannappa</b></p></a>
+                <a href="Kingdom.html" class="mm"><img src="assets/kingdom.jpg" alt="Kingdom"><p><b>Kingdom</b></p></a>
+                <a href="kubera.html" class="mm"><img src="assets/kuberaa.jpg" alt="Kubera"><p><b>Kuberaa</b></p></a>
+                <a href="mirai.html" class="mm"><img src="assets/mirai.jpg" alt="Mirai"><p><b>Mirai</b></p></a>
+                <a href="akhanda.html" class="mm"><img src="assets/akhanda.jpg" alt="Akhanda 2"><p><b>Akhanda 2</b></p></a>
+                <a href="hari.html" class="mm"><img src="assets/hari.jpg" alt="Hari Hara Veera Mallu"><p><b>Hari Hara Veera Mallu</b></p></a>
+            </div>
+        </div>
+    </section>
+
+    <div id="cityModal" class="modal-overlay">
+        <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <input type="text" placeholder="Search for your city" class="city-search">
+                <button style="background:none; border:none; color:#f84464; cursor:pointer; padding-top:10px;">📍 Detect my location</button>
+            </div>
+
+            <div class="city-section">
+                <h4 class="section-label" style="text-align:center; color:#888; font-size: 12px;">POPULAR CITIES</h4>
+                <div class="popular-grid">
+    <div class="city-item" onclick="selectCity('Mumbai')">
+        <img src="https://img.icons8.com/ios/50/ffffff/gateway-of-india.png" alt="Mumbai">
+        <span>Mumbai</span>
+    </div>
+    <div class="city-item" onclick="selectCity('Delhi')">
+        <img src="https://img.icons8.com/ios/50/ffffff/temple.png" alt="Delhi">
+        <span>Delhi</span>
+    </div>
+    <div class="city-item" onclick="selectCity('Hyderabad')">
+        <img src="https://img.icons8.com/ios/50/ffffff/bridge.png" alt="Hyderabad">
+        <span>Hyderabad</span>
+    </div>
+    <div class="city-item" onclick="selectCity('Bengaluru')">
+        <img src="https://img.icons8.com/ios/50/ffffff/castle.png" alt="Bengaluru">
+        <span>Bengaluru</span>
+    </div>
+    <div class="city-item" onclick="selectCity('Chennai')">
+        <img src="https://img.icons8.com/ios/50/ffffff/temple.png" alt="Chennai">
+        <span>Chennai</span>
+    </div>
+    <div class="city-item" onclick="selectCity('Kolkata')">
+        <img src="https://img.icons8.com/ios/50/ffffff/bridge.png" alt="Kolkata">
+        <span>Kolkata</span>
+    </div>
+</div>  
+            </div>
+
+            <div class="other-cities" style="border-top: 1px solid #333; margin-top: 20px; padding-top: 20px;">
+                <h4 style="color:#888; font-size: 12px; margin-bottom: 15px;">OTHER CITIES</h4>
+                <ul class="city-list" style="grid-template-columns: repeat(4, 1fr);">
+                    <li onclick="selectCity('Agra')">Agra</li>
+                    <li onclick="selectCity('Ahmedabad')">Ahmedabad</li>
+                    <li onclick="selectCity('Bhopal')">Bhopal</li>
+                    <li onclick="selectCity('Guntur')">Guntur</li>
+                    <li onclick="selectCity('Indore')">Indore</li>
+                    <li onclick="selectCity('Jaipur')">Jaipur</li>
+                    <li onclick="selectCity('Kanpur')">Kanpur</li>
+                    <li onclick="selectCity('Lucknow')">Lucknow</li>
+                    <li onclick="selectCity('Nagpur')">Nagpur</li>
+                    <li onclick="selectCity('Nellore')">Nellore</li>
+                    <li onclick="selectCity('Ongole')">Ongole ●</li>
+                    <li onclick="selectCity('Patna')">Patna</li>
+                    <li onclick="selectCity('Pune')">Pune</li>
+                    <li onclick="selectCity('Surat')">Surat</li>
+                    <li onclick="selectCity('Thane')">Thane</li>
+                    <li onclick="selectCity('Vadodara')">Vadodara</li>
+                    <li onclick="selectCity('Vijayawada')">Vijayawada</li>
+                    <li onclick="selectCity('Visakhapatnam')">Visakhapatnam</li>
+                </ul>
+            </div>
+            
+            <button class="close-modal" onclick="closeCityModal()">Hide all cities</button>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>COUNTRIES</h4>
+                <div class="footer-links">
+                    <span>India</span><span>Indonesia</span><span>Singapore</span><span>Sri Lanka</span><span>West Indies</span>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>HELP</h4>
+                <div class="footer-links">
+                    <span>About Us</span><span>Contact Us</span><span>FAQs</span><span>Privacy Policy</span>
+                </div>
+            </div>
+            <div class="footer-logo-container">
+                <img src="assets/screenseatlogo.png" class="footer-logo" alt="ScreenSeat">
+            </div>
+            <div class="social-icons">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/facebook-new.png">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/twitterx--v2.png">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/instagram-new.png">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/youtube-play.png">
+            </div>
+            <div class="copyright">
+                Copyright 2026 © ScreenSeat Entertainment Pvt. Ltd. All Rights Reserved.<br>
+                Unauthorized use is prohibited by law.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Slider Functions
+        function scrollLeftFunc() { document.getElementById('movie-slider').scrollBy({ left: -300, behavior: 'smooth' }); }
+        function scrollRightFunc() { document.getElementById('movie-slider').scrollBy({ left: 300, behavior: 'smooth' }); }
+
+        // City Modal Functions
+        function openCityModal() { document.getElementById('cityModal').style.display = 'flex'; }
+        function closeCityModal() { document.getElementById('cityModal').style.display = 'none'; }
+        function selectCity(name) {
+            document.getElementById('selectedCityLabel').innerText = name + " ▾";
+            closeCityModal();
+        }
+
+        // Close modal if clicked outside
+        window.onclick = function(event) {
+            let modal = document.getElementById('cityModal');
+            if (event.target == modal) closeCityModal();
+        }
+    </script>
+</body>
+</html>

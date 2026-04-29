@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details | ScreenSeat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background-color: #0b0b0b; color: #fff; margin: 0; }
+        
+        /* 🔹 HERO SECTION: High-end background gradient */
+        .hero-banner {
+            display: flex;
+            padding: 60px 10%;
+            background: linear-gradient(to right, #1a1a1a 10%, rgba(26, 26, 26, 0.8) 50%, rgba(26, 26, 26, 0.4) 100%);
+            align-items: center;
+            gap: 40px;
+        }
+
+        .poster-box img {
+            width: 280px;
+            height: 420px;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            object-fit: cover;
+        }
+
+        .movie-info h1 { font-size: 42px; margin: 0 0 10px 0; }
+        .rating-chip { color: #4dc247; font-weight: bold; font-size: 18px; margin-bottom: 20px; }
+        
+        .tag-row { display: flex; gap: 10px; margin: 20px 0; }
+        .tag { background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 4px; font-size: 14px; }
+
+        /* 🔹 CONTENT SECTIONS */
+        .content-body { padding: 40px 10%; }
+        .description { line-height: 1.8; color: #ccc; max-width: 800px; font-size: 16px; }
+
+        .cast-crew-grid { 
+            display: flex; 
+            gap: 30px; 
+            overflow-x: auto; 
+            padding-bottom: 20px;
+            scrollbar-width: none; 
+        }
+        .cast-crew-grid::-webkit-scrollbar { display: none; }
+
+        .person-card { text-align: center; min-width: 120px; }
+        .person-card img { 
+            width: 100px; 
+            height: 100px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            margin-bottom: 10px;
+            border: 2px solid #333;
+        }
+
+        .book-btn {
+            background: #f84464;
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .book-btn:hover { transform: scale(1.05); background: #d63350; }
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <img src="assets/screenseatlogo.png" class="logo" alt="Logo" onclick="window.location.href='index.html'" />
+        <a href="index.html" style="text-decoration:none; color:#f84464; font-weight:bold;">‹ Back</a>
+    </header>
+
+    <section class="hero-banner">
+        <div class="poster-box">
+            <img id="mainPoster" src="assets/th.jpeg" alt="Movie Poster">
+        </div>
+        <div class="movie-info">
+            <h1 id="mainTitle">How to Train Your Dragon</h1>
+            <div class="rating-chip">★ 9.1/10 (80K Votes)</div>
+            <div class="tag-row">
+                <span class="tag">2D, 3D, IMAX</span>
+                <span class="tag">English, Telugu, Hindi</span>
+            </div>
+            <p>2h 5m • Adventure, Fantasy • UA 7+</p>
+            <br>
+            <button class="book-btn" onclick="window.location.href='select-seats.html'">Book Tickets</button>
+        </div>
+    </section>
+
+    <main class="content-body">
+        <h2>About the movie</h2>
+        <p class="description" id="mainDesc">
+            On the rugged isle of Berk, a Viking boy named Hiccup defies centuries of tradition by befriending a dragon named Toothless...
+        </p>
+        
+        <hr style="border: 0.5px solid #333; margin: 40px 0;">
+
+        <h2>Cast</h2>
+        <div class="cast-crew-grid">
+            <div class="person-card">
+                <img src="assets/th (1).jpeg" alt="Ana">
+                <div style="font-weight: bold;">Ana de Armas</div>
+                <div style="font-size: 12px; color: #888;">Eve Macarro</div>
+            </div>
+            </div>
+
+        <hr style="border: 0.5px solid #333; margin: 40px 0;">
+
+        <h2>You might also like</h2>
+        <div class="cast-crew-grid">
+            <div class="mm" style="min-width: 160px;">
+                <img src="assets/th.jpeg" class="movie" style="height: 240px;">
+                <p>Thug Life</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 ScreenSeat. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Use URL Params to make this page dynamic
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name');
+        const img = params.get('img');
+
+        if (name) document.getElementById('mainTitle').innerText = name;
+        if (img) document.getElementById('mainPoster').src = 'assets/' + img;
+    </script>
+</body>
+</html>

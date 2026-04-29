@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Animation Forms</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        scrollbar-width: none;
+      }
+
+      html::-webkit-scrollbar {
+        display: none;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        scrollbar-width: none;
+      }
+
+      body::-webkit-scrollbar {
+        display: none;
+      }
+
+      .container-3d {
+        width: 100%;
+        max-width: 420px;
+        perspective: 1000px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card-3d {
+        width: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        min-height: 500px;
+      }
+
+      .form-container {
+        position: absolute;
+        width: 100%;
+        top: 50%;
+        left: 50%;
+        transform: translateX(-50%) translateY(-50%);
+        backface-visibility: hidden;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(15px);
+        padding: 45px 35px;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 
+                    0 0 1px rgba(255, 255, 255, 0.5) inset;
+        animation: fadeInUp 0.6s ease-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .form-container h2 {
+        margin-bottom: 28px;
+        color: #1f2937;
+        font-size: 2em;
+        font-weight: 700;
+        text-align: center;
+        letter-spacing: -0.5px;
+      }
+
+      .form-container .form-group {
+        margin-bottom: 22px;
+        color: #374151;
+      }
+
+      .form-container label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #1f2937;
+        font-size: 0.95em;
+      }
+
+      .form-container .form-control {
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 14px 16px;
+        font-size: 1em;
+        transition: all 0.3s ease;
+        background: #f9fafb;
+        color: #111827;
+      }
+
+      .form-container .form-control::placeholder {
+        color: #9ca3af;
+      }
+
+      .form-container .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .form-container .btn {
+        border-radius: 10px;
+        padding: 14px 28px;
+        font-weight: 700;
+        font-size: 1em;
+        border: none;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        width: 100%;
+        margin-top: 8px;
+      }
+
+      .form-container .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+      }
+
+      .form-container .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+      }
+
+      .form-container .btn-primary:active {
+        transform: translateY(0);
+      }
+
+      .form-container .text-right {
+        text-align: center;
+        margin-top: 18px;
+        font-size: 0.9em;
+      }
+
+      .form-container a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .form-container a::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #667eea;
+        transition: width 0.3s ease;
+      }
+
+      .form-container a:hover::after {
+        width: 100%;
+      }
+
+      #registrationForm {
+        transform: translateX(-50%) translateY(-50%) rotateY(180deg);
+      }
+
+      .card-flip {
+        transform: rotateY(180deg);
+      }
+
+      /* Video Styling */
+      video {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        min-width: 100%;
+        min-height: 100%;
+        z-index: -1;
+      }
+
+      @media (max-width: 768px) {
+        .form-container {
+          padding: 35px 25px;
+        }
+
+        .form-container h2 {
+          font-size: 1.6em;
+          margin-bottom: 20px;
+        }
+
+        .form-container .form-control {
+          padding: 12px 14px;
+          font-size: 0.95em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Video tag -->
+    <video autoplay muted loop>
+      <source src="" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="container-3d">
+      <div class="card-3d" id="card">
+        <div class="form-container" id="loginForm">
+          <h2>Welcome Back</h2>
+          <form>
+            <div class="form-group">
+              <label for="loginUsername">Username</label>
+              <input
+                type="text"
+                class="form-control"
+                id="loginUsername"
+                placeholder="Enter your username"
+              />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="loginPassword"
+                placeholder="Enter your password"
+              />
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary btn-block"
+              onclick="loginUser()"
+            >
+              Sign In
+            </button>
+            <div class="text-right">
+              <a href="#" onclick="showForgotPasswordForm()">Forgot Password?</a>
+            </div>
+            <div class="text-right">
+              <a href="#" onclick="flipCard()">Don't have an account? <strong>Register</strong></a>
+            </div>
+          </form>
+        </div>
+        <div class="form-container" id="registrationForm">
+          <h2>Create Account</h2>
+          <form>
+            <div class="form-group">
+              <label for="registerUsername">Username</label>
+              <input
+                type="text"
+                class="form-control"
+                id="registerUsername"
+                placeholder="Choose a username"
+              />
+            </div>
+            <div class="form-group">
+              <label for="registerEmail">Email Address</label>
+              <input
+                type="email"
+                class="form-control"
+                id="registerEmail"
+                placeholder="Enter your email"
+              />
+            </div>
+            <div class="form-group">
+              <label for="registerPassword">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="registerPassword"
+                placeholder="Create a password"
+              />
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary btn-block"
+              onclick="registerUser()"
+            >
+              Register
+            </button>
+            <div class="text-right">
+              <a href="#" onclick="flipCard()">Already have an account? <strong>Sign In</strong></a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS and jQuery (for Bootstrap functionality) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+      function flipCard() {
+        document.getElementById("card").classList.toggle("card-flip");
+      }
+
+      function loginUser() {
+        const username = document.getElementById("loginUsername").value;
+        const password = document.getElementById("loginPassword").value;
+
+        // Perform validation
+        if (username === "") {
+          alert("Please enter a username.");
+          return;
+        }
+        if (password === "") {
+          alert("Please enter a password.");
+          return;
+        }
+        // Additional validation logic can be added here
+
+        // If validation passes, proceed with login
+        window.location.href = "index.html";
+      }
+
+     function registerUser() {
+    const username = document.getElementById("registerUsername").value;
+    const email = document.getElementById("registerEmail").value;
+
+    // 1. Save the username to the browser's memory
+    localStorage.setItem("userName", username);
+
+    // 2. Redirect to index.html
+    window.location.href = "index.html";
+}
+      function showForgotPasswordForm() {
+        alert("Redirecting to Forgot Password page...");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movies | ScreenSeat</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        :root {
+            --primary: #f84464;
+            --dark-bg: #0b0b0f;
+            --card-bg: #1a1a21;
+            --text-gray: #a0a0ab;
+            --gradient: linear-gradient(45deg, #f84464, #ff7e5f);
+        }
+
+        body { 
+            background-color: var(--dark-bg); 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            color: white;
+        }
+
+        /* 🔹 ULTRA-MODERN HEADER */
+        .category-banner {
+            background: linear-gradient(135deg, #1e1e2a 0%, #0b0b0f 100%);
+            padding: 60px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .category-banner h1 {
+            font-size: 38px;
+            margin: 0;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 🔹 PROFESSIONAL GRID */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 40px;
+            padding: 60px 10%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        /* 🔹 CINEMATIC MOVIE CARD */
+        .movie-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(248, 68, 100, 0.2);
+            border-color: var(--primary);
+        }
+
+        /* 🔹 IMAGE CONTAINER */
+        .card-img-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .movie-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* 🔹 OVERLAY TAGS */
+        .format-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* 🔹 TEXT SECTION */
+        .movie-info {
+            padding: 20px;
+            text-align: left;
+            background: linear-gradient(to top, #1a1a21, #25252e);
+        }
+
+        .movie-info h3 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .movie-info p {
+            margin: 8px 0 0;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        /* 🔹 GLOWING BACK BUTTON */
+        .back-btn {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(248, 68, 100, 0.4);
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(248, 68, 100, 0.6);
+        }
+
+        footer {
+            margin-top: 50px;
+            border-top: 1px solid #222;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header class="category-banner">
+        <div>
+            <h1>Recommended Movies</h1>
+            <p style="margin:8px 0 0; color: var(--text-gray);">Handpicked blockbusters just for you</p>
+        </div>
+        <a href="index.html" class="back-btn">⬅ Back to Home</a>
+    </header>
+
+    <main class="movies-grid">
+
+        <a href="Haindava.html" class="movie-card">
+            <div class="card-img-wrapper">
+                <span class="format-tag">PREMIERE</span>
+                <img src="assets/Haindava.jpg" alt="Haindava">
+            </div>
+            <div class="movie-info">
+                <h3>Haindava</h3>
+                <p>Action • Drama • UA</p>
+            </div>
+        </a>
+
+        <a href="vasanthalu.html" class="movie-card">
+            <div class="card-img-wrapper">
+                <span class="format-tag">4K</span>
+                <img src="assets/8vasantalu.jpg" alt="8 Vasantalu">
+            </div>
+            <div class="movie-info">
+                <h3>8 Vasantalu</h3>
+                <p>Romance • Drama • U</p>
+            </div>
+        </a>
+
+        <a href="Kannappa.html" class="movie-card">
+            <div class="card-img-wrapper">
+                <span class="format-tag">NEW</span>
+                <img src="assets/Kannappa.jpg" alt="Kannappa">
+            </div>
+            <div class="movie-info">
+                <h3>Kannappa</h3>
+                <p>Mythological • Fantasy</p>
+            </div>
+        </a>
+
+        <a href="Kingdom.html" class="movie-card">
+            <div class="card-img-wrapper">
+                <span class="format-tag">IMAX</span>
+                <img src="assets/kingdom.jpg" alt="Kingdom">
+            </div>
+            <div class="movie-info">
+                <h3>Kingdom</h3>
+                <p>Action • History • A</p>
+            </div>
+        </a>
+
+        <a href="Kuberaa.html" class="movie-card">
+            <div class="card-img-wrapper">
+                <img src="assets/kubera.png" alt="Kuberaa">
+            </div>
+            <div class="movie-info">
+                <h3>Kuberaa</h3>
+                <p>Classic • Drama • UA</p>
+            </div>
+        </a>
+
+        <a href="Mirai.html" class="movie-card">
+            <div class="card-img-wrapper">
+                <span class="format-tag">TRENDING</span>
+                <img src="assets/mirai.jpg" alt="Mirai">
+            </div>
+            <div class="movie-info">
+                <h3>Mirai</h3>
+                <p>Action • Thriller • UA</p>
+            </div>
+        </a>
+
+        <a href="akhanda.html" class="movie-card">
+            <div class="card-img-wrapper">
+                <img src="assets/akhanda.jpg" alt="akhanda">
+            </div>
+            <div class="movie-info">
+                <h3>Akhanda 2</h3>
+                <p>Biography • Drama • UA</p>
+            </div>
+        </a>
+
+        <a href="hari.html" class="movie-card">
+            <div class="card-img-wrapper">
+                <img src="assets/hari.jpg" alt="Hari Hara Veera Mallu">
+            </div>
+            <div class="movie-info">
+                <h3>Hari Hara Veera Mallu</h3>
+                <p>Periodic • Action • UA</p>
+            </div>
+        </a>
+
+    </main>
+
+    <footer class="main-footer" style="text-align: center; padding: 60px; background: #0b0b0f; color: #555; border-top: 1px solid #222;">
+        <img src="assets/screenseatlogo.png" style="height: 40px; opacity: 0.5; margin-bottom: 20px;">
+        <p>© 2026 ScreenSeat Entertainment. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

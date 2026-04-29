@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stream | ScreenSeat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background-color: #0b0b0b; color: white; margin: 0; }
+
+        /* 🔹 STREAMING HERO BANNER */
+        .stream-hero {
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #0b0b0b 100%), url('assets/stream-banner.jpg');
+            background-size: cover;
+            height: 400px;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 10% 40px;
+        }
+
+        .stream-tag {
+            background: #f84464;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* 🔹 STREAMING GRID */
+        .stream-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            padding: 40px 10%;
+        }
+
+        .stream-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stream-card:hover { transform: scale(1.05); }
+
+        .stream-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 🔹 OVERLAY FOR "RENT/BUY" */
+        .stream-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.8);
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .price-tag { color: #f84464; font-weight: bold; }
+
+        .section-title { padding: 20px 10% 0; font-size: 24px; }
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <img src="assets/screenseatlogo.png" class="logo" alt="Logo" onclick="window.location.href='index.html'" />
+        <a href="index.html" style="text-decoration:none; color:#f84464; font-weight:bold;">‹ Back to Home</a>
+    </header>
+
+    <section class="stream-hero">
+        <div>
+            <span class="stream-tag">PREMIERE</span>
+            <h1 style="font-size: 50px; margin: 0;">Watch at Home</h1>
+            <p style="color: #ccc; max-width: 500px;">New releases every Friday. Rent or buy your favorite blockbusters without the queue.</p>
+        </div>
+    </section>
+
+    <h2 class="section-title">New Premieres</h2>
+
+    <main class="stream-grid">
+
+        <div class="stream-card" onclick="window.location.href='StreamDetail.html?id=1'">
+            <img src="assets/aavesham.avif" alt="Aavesham">
+            <div class="stream-overlay">
+                Rent for <span class="price-tag">₹149</span>
+            </div>
+        </div>
+
+        <div class="stream-card" onclick="window.location.href='StreamDetail.html?id=2'">
+            <img src="assets/kgf.avif" alt="KGF">
+            <div class="stream-overlay">
+                Buy for <span class="price-tag">₹499</span>
+            </div>
+        </div>
+
+        <div class="stream-card" onclick="window.location.href='StreamDetail.html?id=3'">
+            <img src="assets/mayabazar.avif" alt="Mayabazar">
+            <div class="stream-overlay">
+                FREE with <span class="price-tag">PASS</span>
+            </div>
+        </div>
+
+        <div class="stream-card" onclick="window.location.href='StreamDetail.html?id=4'">
+            <img src="assets/srikanth.avif" alt="Srikanth">
+            <div class="stream-overlay">
+                Rent for <span class="price-tag">₹99</span>
+            </div>
+        </div>
+
+    </main>
+
+    <footer style="text-align: center; padding: 50px; color: #555; background: #000;">
+        <p>© 2026 ScreenSeat Stream. Your personal cinema.</p>
+    </footer>
+
+</body>
+</html>

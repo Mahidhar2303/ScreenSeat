@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resend Booking Confirmation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #121212;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 100px auto;
+      padding: 30px;
+      background-color: #1e1e1e;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(255, 255, 255, 0.05);
+    }
+
+    h2 {
+      color: #ff4747;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background-color: #2a2a2a;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(45deg, #ff4747, #ff0000);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(45deg, #cc0000, #ff0000);
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Resend Booking Confirmation</h2>
+    <form id="resendForm">
+      <label for="emailOrPhone">Email or Phone Number:</label>
+      <input type="text" id="emailOrPhone" required>
+
+      <label for="bookingId">Booking ID:</label>
+      <input type="text" id="bookingId" required>
+
+      <button type="submit">Resend Confirmation</button>
+    </form>
+    <div class="message" id="resultMessage"></div>
+  </div>
+
+  <script>
+    document.getElementById("resendForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      
+      const emailOrPhone = document.getElementById("emailOrPhone").value;
+      const bookingId = document.getElementById("bookingId").value;
+      const resultMessage = document.getElementById("resultMessage");
+
+      if (emailOrPhone && bookingId) {
+        // Simulate resend logic
+        resultMessage.style.color = "#0f0";
+        resultMessage.textContent = Booking confirmation has been resent to ${emailOrPhone};
+        
+        // In a real app, you'd make a backend API call here
+        // e.g., fetch('/api/resend-confirmation', {...})
+      } else {
+        resultMessage.style.color = "#f00";
+        resultMessage.textContent = "Please fill in both fields.";
+      }
+    });
+  </script>
+
+</body>
+</html>

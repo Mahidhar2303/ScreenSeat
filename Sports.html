@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports | ScreenSeat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background-color: #f4f4f4; color: #333; margin: 0; }
+        
+        /* 🔹 SEASON BANNER */
+        .season-hero {
+            background: linear-gradient(135deg, #192a56 0%, #273c75 100%);
+            padding: 40px 10%;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            color: white;
+        }
+        .season-img { width: 400px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+
+        /* 🔹 MATCH CARD STYLES */
+        .match-container { padding: 40px 10%; }
+        .date-header { font-size: 20px; font-weight: bold; margin-bottom: 20px; border-left: 5px solid #f84464; padding-left: 15px; }
+
+        .match-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+        .match-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+
+        .team-box { text-align: center; flex: 1; }
+        .team-logo { width: 60px; height: 60px; object-fit: contain; margin-bottom: 8px; }
+        .vs-circle { background: #eee; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; color: #777; }
+
+        .btn-book-match {
+            background: #f84464;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <img src="assets/screenseatlogo.png" class="logo" alt="Logo" onclick="window.location.href='index.html'" />
+        <a href="index.html" style="text-decoration:none; color:#f84464; font-weight:bold;">‹ Back to Home</a>
+    </header>
+
+    <section class="season-hero">
+        <img src="assets/ipl_logo.png" class="season-img" alt="TATA IPL 2026">
+        <div>
+            <h1 style="font-size: 48px; margin: 0;">TATA IPL 2026</h1>
+            <div style="margin: 15px 0;">
+                <span style="background: #2d3436; padding: 5px 12px; border-radius: 4px; font-size: 14px;">Cricket</span>
+                <span style="margin-left: 15px; color: #90ee90;">👍 120.8k are interested</span>
+            </div>
+            <p>📅 Season begins 28 Mar 2026</p>
+        </div>
+    </section>
+
+    <main class="match-container">
+        <div class="date-header">29 Apr, Wed | Mumbai</div>
+
+        <div class="match-card" onclick="window.location.href='Seats.html'">
+            <div class="team-box">
+                <img src="assets/mi_logo.jpg" class="team-logo">
+                <div style="font-weight: bold;">Mumbai Indians</div>
+            </div>
+
+            <div class="vs-circle">VS</div>
+
+            <div class="team-box">
+                <img src="assets/srh_logo.png" class="team-logo">
+                <div style="font-weight: bold;">Sunrisers Hyderabad</div>
+            </div>
+        </div>
+        
+        <button class="btn-book-match" onclick="window.location.href='Seats.html'">Book This Match</button>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 ScreenSeat Sports</p>
+    </footer>
+
+</body>
+</html>

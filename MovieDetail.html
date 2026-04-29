@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details | ScreenSeat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #0b0b0b; 
+            color: white; 
+            margin: 0; 
+        }
+        
+        /* 🔹 HERO SECTION */
+        .hero { 
+            display: flex; 
+            padding: 60px 10%; 
+            gap: 50px; 
+            flex-wrap: wrap; 
+            background: linear-gradient(to bottom, #1a1a1a, #0b0b0b); 
+            align-items: center;
+        }
+
+        .poster { 
+            width: 300px; 
+            height: 450px;
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7); 
+            object-fit: cover;
+        }
+
+        .details { flex: 1; min-width: 300px; }
+        
+        /* 🔹 UI ELEMENTS */
+        .tag-row { display: flex; gap: 10px; margin: 15px 0; flex-wrap: wrap; }
+        .tag { background: #333; padding: 6px 12px; border-radius: 4px; font-size: 14px; }
+        
+        .btn-book { 
+            background: #f84464; 
+            color: white; 
+            border: none; 
+            padding: 16px 45px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            margin-top: 20px; 
+            transition: 0.3s ease;
+        }
+        .btn-book:hover { transform: scale(1.05); background: #d63350; }
+
+        /* 🔹 CONTENT SECTIONS */
+        .about-section { padding: 40px 10%; line-height: 1.8; color: #ccc; }
+        .cast-section { padding: 0 10% 60px; }
+        
+        .people-grid { 
+            display: flex; 
+            gap: 30px; 
+            overflow-x: auto; 
+            padding-bottom: 20px;
+            scrollbar-width: none; 
+        }
+        .people-grid::-webkit-scrollbar { display: none; }
+
+        .person-card { text-align: center; min-width: 120px; }
+        .person-card img { 
+            width: 100px; 
+            height: 100px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 2px solid #333;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <img src="assets/screenseatlogo.png" class="logo" alt="Logo" onclick="window.location.href='index.html'" />
+        <a href="index.html" style="text-decoration:none; color:#f84464; font-weight:bold;">‹ Back</a>
+    </header>
+
+    <section class="hero">
+        <img id="moviePoster" src="" class="poster" alt="Movie Poster">
+        <div class="details">
+            <h1 id="movieTitle" style="font-size: 45px; margin: 0;">Select a Movie</h1>
+            <div class="tag-row">
+                <span class="tag">2D, 3D, IMAX</span>
+                <span class="tag">Telugu, Hindi, Tamil</span>
+            </div>
+            <p id="movieMeta" style="color: #f84464; font-weight: bold; font-size: 18px;"></p>
+            <button class="btn-book" onclick="window.location.href='Seats.html'">Book Tickets</button>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>About the movie</h2>
+        <p id="movieDesc"></p>
+    </section>
+
+    <section class="cast-section">
+        <h2>Cast & Crew</h2>
+        <div class="people-grid">
+            <div class="person-card">
+                <img src="assets/th.jpeg" alt="Actor">
+                <div style="font-weight: bold;">Lead Actor</div>
+                <div style="font-size: 12px; color: #888;">Protagonist</div>
+            </div>
+            <div class="person-card">
+                <img src="assets/th.jpeg" alt="Director">
+                <div style="font-weight: bold;">Director Name</div>
+                <div style="font-size: 12px; color: #888;">Director</div>
+            </div>
+            </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; background: #1a1a1a; color: #888;">
+        <p>© 2026 ScreenSeat. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name');
+        
+        // 🔹 Master Movie Database
+        const movieData = {
+            "Haindava": {
+                img: "Haindava.jpg",
+                meta: "Action, Drama • UA • 2h 45m",
+                desc: "An epic action saga exploring ancient roots and modern-day bravery in a battle for justice."
+            },
+            "8 Vasantalu": {
+                img: "8vasantalu.jpg",
+                meta: "Romance, Drama • U • 2h 20m",
+                desc: "A poetic journey following the lives of two individuals through eight beautiful seasons of love and change."
+            },
+            "Kannappa": {
+                img: "Kannappa.jpg",
+                meta: "Mythology, Fantasy • UA • 3h 05m",
+                desc: "The legendary tale of the ultimate devotee, Bhakta Kannappa, reimagined with world-class visuals."
+            },
+            "Akhanda 2": {
+                img: "akhanda.jpg",
+                meta: "Action, Spiritual • UA • 2h 55m",
+                desc: "The roar returns. A powerful protector rises once again to shield the innocent from divine threats."
+            },
+            "Kingdom": {
+                img: "kingdom.jpg",
+                meta: "Action, History • A • 2h 30m",
+                desc: "A gritty historical drama centered on the blood-soaked battles for the throne of a fallen empire."
+            },
+            "Kuberaa": {
+                img: "kuberaa.jpg",
+                meta: "Crime, Thriller • UA • 2h 35m",
+                desc: "A high-stakes thriller where greed and power collide in the dark underbelly of the city."
+            },
+            "Mirai": {
+                img: "mirai.jpg",
+                meta: "Sci-Fi, Action • UA • 2h 40m",
+                desc: "A futuristic spectacle exploring the destiny of a man caught between two worlds."
+            },
+            "Hari Hara Veera Mallu": {
+                img: "hari.jpg",
+                meta: "Period Action • UA • 3h 00m",
+                desc: "The legendary outlaw hero takes on the mighty Mughal empire in this grand historical spectacle."
+            }
+        };
+
+        if (name && movieData[name]) {
+            document.getElementById('movieTitle').innerText = name;
+            document.getElementById('moviePoster').src = 'assets/' + movieData[name].img;
+            document.getElementById('movieMeta').innerText = movieData[name].meta;
+            document.getElementById('movieDesc').innerText = movieData[name].desc;
+            document.title = name + " | ScreenSeat";
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details | ScreenSeat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0b0b0b; color: white; margin: 0; }
+        .hero { display: flex; padding: 60px 10%; gap: 50px; flex-wrap: wrap; background: linear-gradient(to bottom, #1a1a1a, #0b0b0b); align-items: center; }
+        .poster { width: 300px; height: 450px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.7); object-fit: cover; }
+        .details { flex: 1; min-width: 300px; }
+        .tag-row { display: flex; gap: 10px; margin: 15px 0; flex-wrap: wrap; }
+        .tag { background: #333; padding: 6px 12px; border-radius: 4px; font-size: 14px; }
+        .btn-book { background: #f84464; color: white; border: none; padding: 16px 45px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 20px; transition: 0.3s ease; }
+        .btn-book:hover { transform: scale(1.05); background: #d63350; }
+        .about-section { padding: 40px 10%; line-height: 1.8; color: #ccc; }
+        .cast-section { padding: 0 10% 60px; }
+        
+        /* 🔹 SCROLLABLE CAST GRID */
+        .people-grid { 
+            display: flex; 
+            gap: 30px; 
+            overflow-x: auto; 
+            padding-bottom: 20px;
+            scrollbar-width: none; 
+        }
+        .people-grid::-webkit-scrollbar { display: none; }
+        .person-card { text-align: center; min-width: 130px; }
+        .person-card img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 2px solid #333; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <img src="assets/screenseatlogo.png" class="logo" alt="Logo" onclick="window.location.href='index.html'" />
+        <a href="index.html" style="text-decoration:none; color:#f84464; font-weight:bold;">‹ Back</a>
+    </header>
+
+    <section class="hero">
+        <img id="moviePoster" src="" class="poster" alt="Movie Poster">
+        <div class="details">
+            <h1 id="movieTitle" style="font-size: 45px; margin: 0;"></h1>
+            <div class="tag-row">
+                <span class="tag">2D, 3D, IMAX</span>
+                <span class="tag">Telugu, Hindi, Tamil</span>
+            </div>
+            <p id="movieMeta" style="color: #f84464; font-weight: bold; font-size: 18px;"></p>
+            <button class="btn-book" onclick="window.location.href='Seats.html'">Book Tickets</button>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>About the movie</h2>
+        <p id="movieDesc"></p>
+    </section>
+
+    <section class="cast-section">
+        <h2>Cast & Crew</h2>
+        <div class="people-grid" id="castContainer"></div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; background: #1a1a1a; color: #888;">
+        <p>© 2026 ScreenSeat. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name');
+        
+        // 🔹 MASTER MOVIE DATABASE WITH CAST DATA
+        const movieData = {
+            "Haindava": {
+                img: "Haindava.jpg",
+                meta: "Action, Drama • UA • 2h 45m",
+                desc: "An epic action saga exploring ancient roots and modern-day bravery.",
+                cast: [
+                    { name: "Srinivas", role: "Protagonist", pic: "th.jpeg" },
+                    { name: "Director X", role: "Director", pic: "th.jpeg" }
+                ]
+            },
+            "8 Vasantalu": {
+                img: "8vasantalu.jpg",
+                meta: "Romance, Drama • U • 2h 20m",
+                desc: "A poetic journey of love spanning eight beautiful seasons.",
+                cast: [
+                    { name: "Ananthika", role: "Eve Macarro", pic: "anathika.jpg" },
+                    { name: "Ravi Duggirala", role: "John Wick", pic: "ravi duggirala.jpg" }
+                ]
+            },
+            "Akhanda 2": {
+                img: "akhanda.jpg",
+                meta: "Action, Spiritual • UA • 2h 55m",
+                desc: "The roar returns. A powerful protector rises to shield the innocent.",
+                cast: [
+                    { name: "Balakrishna", role: "Akhanda", pic: "th.jpeg" },
+                    { name: "Boyapati Srinu", role: "Director", pic: "th.jpeg" }
+                ]
+            },
+             "Salaar": {
+                img: "akhanda.jpg",
+                meta: "Action, Spiritual • UA • 2h 55m",
+                desc: "The roar returns. A powerful protector rises to shield the innocent.",
+                cast: [
+                    { name: "Balakrishna", role: "Akhanda", pic: "th.jpeg" },
+                    { name: "Boyapati Srinu", role: "Director", pic: "th.jpeg" }
+                ]
+            }
+            // Add other movies following the same pattern...
+        };
+
+        if (name && movieData[name]) {
+            const movie = movieData[name];
+            
+            // 1. Update Basic Info
+            document.getElementById('movieTitle').innerText = name;
+            document.getElementById('moviePoster').src = 'assets/' + movie.img;
+            document.getElementById('movieMeta').innerText = movie.meta;
+            document.getElementById('movieDesc').innerText = movie.desc;
+            document.title = name + " | ScreenSeat";
+
+            // 2. Build the Cast List Dynamically
+            const castContainer = document.getElementById('castContainer');
+            let castHtml = "";
+
+            movie.cast.forEach(person => {
+                castHtml += `
+                    <div class="person-card">
+                        <img src="assets/${person.pic}" alt="${person.name}">
+                        <div style="font-weight: bold;">${person.name}</div>
+                        <div style="font-size: 12px; color: #888;">${person.role}</div>
+                    </div>
+                `;
+            });
+
+            castContainer.innerHTML = castHtml;
+        }
+    </script>
+</body>
+</html>   

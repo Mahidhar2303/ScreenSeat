@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+       
+      }
+
+      .container {
+        display: flex;
+        align-items: center;
+        padding-left: 122px;
+      }
+
+      .search {
+        color: rgb(5, 5, 5);
+        font-size: 19px;
+        border-radius: 5px;
+        cursor: pointer;
+        text-shadow: 0.1px 0.1px 0px rgb(105, 100, 100);
+        margin-left: 20px;
+        padding-left: 10px;
+      }
+
+      .img {
+        width: 167px;
+        height: auto;
+      }
+
+      ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #cdcdcd;
+        padding-left: 120px;
+      }
+
+      li {
+        float: left;
+      }
+
+      li a {
+        display: block;
+        color: rgb(2, 2, 2);
+        text-align: center;
+        padding: 14px 16px;
+        text-decoration: none;
+      }
+
+      li a:hover {
+        background-color: #907b7b;
+      }
+      li {
+        float: right;
+      }
+
+      li a {
+        display: block;
+        color: black;
+        text-align: center;
+        padding: 14px 16px;
+        text-decoration: none;
+      }
+
+      li a:hover {
+        background-color: #907b7b;
+      }
+
+      .sign {
+        color: #ffffff;
+        background-color: rgb(237, 41, 103);
+        border: none;
+        display: flex;
+        padding: 8px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-left: 50px;
+      }
+
+      .icon1 {
+        height: 45px;
+        padding-left: 10px;
+        cursor: pointer;
+      }
+
+      .checkin {
+        margin-left: 180px;
+      }
+
+      .srcimage {
+        display: flex;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      .srcimage img {
+        padding-top: 14px;
+        width: 1000px;
+        height: auto;
+      }
+
+      .marquee {
+        display: flex;
+        animation: marquee 50s linear infinite;
+      }
+
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .Recommended {
+        display: flex;
+        font-size: 27px;
+        font-weight: bold;
+       
+      }
+
+      .movies-container {
+        overflow-x: auto;
+        
+      }
+
+      .movies {
+        display: flex;
+        flex-wrap: nowrap;
+      }
+
+      .mm {
+        flex: 0 0 auto;
+        width: 210px;
+        margin-right: 10px;
+        text-align: center;
+      }
+
+      .movie {
+        height: 310px;
+        width: 210px;
+      }
+      .mm {
+        flex: 0 0 auto;
+        width: 290px;
+        cursor: pointer;
+        margin-right: 10px;
+        text-align: center;
+        transition: transform 0.5s ease, box-shadow 0.3s ease;
+      }
+
+      .mm:hover {
+        transform: scale(1.1);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .movie {
+        height: 370px;
+        width: 250px;
+        border-radius: 11px;
+      }
+      .s4.sticky {
+  position: -webkit-sticky; /* Safari */
+  position: sticky;
+  top: 0;
+}
+.pre{
+  background-color:  #3d383898;
+  display: flex;
+  padding: 13px;
+  color: white;
+  font-size: large;
+}
+.mmm{
+  background-color:  #3d383898
+
+}
+.mmm {
+        flex: 0 0 auto;
+        width: 290px;
+        cursor: pointer;
+        margin-right: 10px;
+        text-align: center;
+        transition: transform 0.5s ease, box-shadow 0.3s ease;
+      }
+
+      .mmm:hover {
+        transform: scale(1.1);
+        box-shadow: 0 4px 8px  #3d383898;
+      }
+      footer{
+        background-attachment: fixed;
+        background-color: #3d383898;
+        text-align: center;
+        
+      }
+      @media screen and (min-width:700px) {
+        .container{
+          width:100%;
+          padding: 5px 10px;
+        }
+      }
+      @media screen and(min-width:700px) {
+        .movie{
+          width:100%;
+          padding: 5px 10px;
+        }
+        
+      }
+
+    
+.modal {
+  display: none;
+  position: fixed;
+  top: 20%;
+  left: 25%;
+  width: 50%;
+  background: white;
+  padding: 20px;
+  border: 2px solid #444;
+  z-index: 1000;
+}
+
+.modal.active {
+  display: block;
+}
+
+.seats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.seat {
+  width: 30px;
+  height: 30px;
+  background-color: #ccc;
+  text-align: center;
+  line-height: 30px;
+  cursor: pointer;
+}
+
+.seat.selected {
+  background-color: green;
+  color: white;
+}
+ .Recommended {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .Movie {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .slider-wrapper {
+      position: relative;
+      margin-top: 15px;
+    }
+
+    .scroll-container {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+      scrollbar-width: none; /* Firefox */
+    }
+
+    .scroll-container::-webkit-scrollbar {
+      display: none; /* Chrome */
+    }
+
+    .mm {
+      min-width: 180px;
+      margin-right: 20px;
+      background: #fff;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      flex-shrink: 0;
+      padding: 10px;
+    }
+
+    .movie {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 40%;
+      transform: translateY(-50%);
+      font-size: 30px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      text-decoration: none;
+      z-index: 1;
+    }
+
+    .arrow.left {
+      left: 0;
+    }
+
+    .arrow.right {
+      right: 0;
+    }
+
+    .slider-anchor {
+      scroll-margin-left: 40px;
+    }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <img src="assets/bookmyshow logo.png" class="img" alt="BookMyShow Logo" />
+      <form action="#">
+        <input
+          class="search"
+          type="text"
+          placeholder="Search for Movie, Event, Play, Sports, and Activities"
+          name="search"
+          size="54"
+        />
+      </form>
+      <div class="checkin">
+        <label for="city">CITY:</label>
+        <select id="city" name="city">
+          <option value="select your city">Select your city</option>
+          <!-- Andhra Pradesh Cities -->
+          <option value="visakhapatnam">Visakhapatnam</option>
+          <option value="vijayawada">Vijayawada</option>
+          <option value="guntur">Guntur</option>
+          <option value="nellore">Nellore</option>
+          <option value="kurnool">Kurnool</option>
+          <option value="kadapa">Kadapa</option>
+          <option value="kakinada">Kakinada</option>
+          <option value="rajahmundry">Rajahmundry</option>
+          <option value="tirupati">Tirupati</option>
+          <option value="anantapur">Anantapur>/
+            <option value="vizianagaram">Vizianagaram</option>
+            <option value="eluru">Eluru</option>
+            <option value="machilipatnam">Machilipatnam</option>
+            <option value="chittoor">Chittoor</option>
+            <option value="ongole">Ongole</option>
+            <!-- Telangana Cities -->
+            <option value="hyderabad">Hyderabad</option>
+            <option value="warangal">Warangal</option>
+            <option value="nizamabad">Nizamabad</option>
+            <option value="karimnagar">Karimnagar</option>
+            <option value="khammam">Khammam</option>
+            <option value="ramagundam">Ramagundam</option>
+            <option value="mahabubnagar">Mahabubnagar</option>
+            <option value="nalgonda">Nalgonda</option>
+            <option value="adilabad">Adilabad</option>
+            <option value="suryapet">Suryapet</option>
+            <option value="miryalaguda">Miryalaguda</option>
+            <option value="siddipet">Siddipet</option>
+            <option value="zaheerabad">Zaheerabad</option>
+            <option value="kamareddy">Kamareddy</option>
+            <option value="mancherial">Mancherial</option>
+          </select>
+        </div>
+        <a href="f3.html" target="_blank">
+          <button class="sign">Sign in</button>
+        </a>
+        
+       <img class="icon1" src="assets/====.png" alt="Icon 1" />
+      
+      </div>
+      <div class="step-1">
+        <div class="search1">
+          <div class="nav">
+            <div class="step2">
+              <ul>
+                <li><a href="http://127.0.0.1:5500/google.html" target="_blank">Movies</a></li>
+                <li><a href="https://www.facebook.com/" target="_blank">Stream</a></li>
+                <li><a href="https://chandrasekharsadhu.w3spaces.com/" target="_blank">Events</a></li>
+                <li><a href="https://www.linkedin.com/in/sadhu-chandra-sekhar/" target="_blank">Play</a></li>
+                <li><a href="https://www.linkedin.com/" target="_blank">Sports</a></li>
+                <li><a href="http://127.0.0.1:5500/discount.html" target="_blank">Discounts</a></li>
+                <li><a href="bahubali/fanpages.html" target="_blank">Fan pages</a></li>
+                <li><a href="bahubali/rating.html" target="_blank">About us</a></li>
+  
+                <li><a href="http://www.google.com/" target="_blank">Gift Cards</a></lo>
+                <li><a href="http://127.0.0.1:5500/skandha.html" target="_blank">Offers</a></lo>
+                <li><a href="https://www.linkedin.com/" target="_blank">Corporates</a></lo>
+                <li><a href="http://127.0.0.1:5500/movielist.html" target="_blank">ListYourShow</a></lo>
+              </ul>
+            </div>
+            <div class="srcimage">r
+              <div class="marquee">
+                <img src="1.avif" alt="Image 1" />
+                <img src="2.avif" alt="Image 2" />
+                <img src="3.avif" alt="Image 3" />
+                <img src="4.avif" alt="Image 4" />
+                <!-- Duplicate images for continuous effect -->
+                <img src="1.avif" alt="Image 1" />
+                <img src="2.avif" alt="Image 2" />
+                <img src="3.avif" alt="Image 3" />
+                <img src="4.avif" alt="Image 4" />
+                <img src="5.avif" alt="Image 5" />
+              </div>
+            </div>
+            
+ <div class="Recommended">
+    <p class="Movie">Recommended Movies</p>
+  </div>
+
+  <div class="slider-wrapper">
+    <!-- Anchor links for scrolling -->
+    <a href="#scroll-left" class="arrow left">‹</a>
+    <a href="#scroll-right" class="arrow right">›</a>
+
+    <div class="scroll-container" id="scroll-container">
+      <!-- Add empty divs with IDs to act as scroll targets -->
+      <div id="scroll-left" class="slider-anchor"></div>
+
+      <div class="mm">
+        <a href="click1.html">
+        <img class="movie" src="kalki.jpeg" alt="Kalki Movie" />
+        <p>Kalki2898-AD</p>
+        </a>
+      </div>
+      <div class="mm">
+         <a href="click2.html">
+        <img class="movie" src="Gangs.avif" alt="Gangs Of Godavari" />
+        <p>Gangs Of Godavari</p>
+        </a>
+      </div>
+      <div class="mm">
+         <a href="click3.html">
+        <img class="movie" src="Animal.avif" alt="Animal" />
+        <p>Animal</p>
+        </a>
+      </div>
+      <div class="mm">
+         <a href="click4.html">
+        <img class="movie" src="Kinddome of Planet.avif" alt="Kingdom of Planet" />
+        <p>Kingdom of Planet</p>
+        </a>
+      </div>
+      <div class="mm">
+         <a href="click5.html">
+        <img class="movie" src="mayabazar.avif" alt="Mayabazar" />
+        <p>Mayabazar</p>
+        </a>
+      </div>
+      <div class="mm" id="scroll-right">
+        <a href="click6.html">
+        <img class="movie" src="kgf.avif" alt="KGF" />
+        <p>KGF</p>
+        </a>
+      </div>
+      <div class="mm">
+        <a href="click7.html">
+        <img class="movie" src="srikanth.avif" alt="Srikanth" />
+        <p>Srikanth</p>
+        </a>
+      </div>
+      <div class="mm">
+        <a href="click8.html">
+        <img class="movie" src="Mr. & Mrs Mahi.avif" alt="Mr. & Mrs Mahi" />
+        <p>Mr. & Mrs Mahi</p>
+        </a>
+      </div>
+      <div class="mm">
+        <a href="click9.html">
+        <img class="movie" src="aavesham.avif" alt="Aavesham" />
+        <p>Aavesham</p>
+        </a>
+      </div>
+      <div class="mm">
+        <a href="click10.html">
+        <img class="movie" src="Magadheera.avif" alt="Magadheera" />
+        <p>Magadheera</p>
+        </a>
+      </div>
+    </div>
+  </div>
+            </div>
+            <div class="step4"> <img class="s4" src="step4.avif"></div>
+            <div class="Recommended">
+              <p class="Movie">Recommended Movies</p>
+            </div>
+            <div class="movies-container">
+              <div class="movies">
+                <div class="mm">
+                  <img class="movie" src="loveme.avif" alt="Love Me Movie" />
+                  <p>Love Me</p>
+                </div>
+                <div class="mm">
+                  <img class="movie" src="Rajuyadav.avif" alt="Raju Yadav Movie" />
+                  <p>Raju Yadav</p>
+                </div>
+                <div class="mm">
+                  <img
+                    class="movie"
+                    src="Kinddome of Planet.avif"
+                    alt="Kingdom of Planet Movie"
+                  />
+                  <p>Kingdom of Planet</p>
+                </div>
+                <div class="mm">
+                  <img class="movie" src="mayabazar.avif" alt="Srikanth Movie" />
+                  <p>Mayabazar</p>
+                </div>
+                <div class="mm">
+                  <img class="movie" src="kgf.avif" alt="KGF Movie" />
+                  <p>KGF</p>
+                </div>
+                <div class="mm">
+                  <img class="movie" src="srikanth.avif" alt="Srikanth Movie" />
+                  <p>Srikanth</p>
+                </div>
+                <div class="mm">
+                  <img class="movie" src="Mr. & Mrs Mahi.avif" alt="Srikanth Movie" />
+                  <p>Mr. & Mrs Mahi</p>
+                </div>
+                <div class="mm">
+                  <img class="movie" src="aavesham.avif" alt="Srikanth Movie" />
+                  <p>Aavesham</p>
+                </div>
+                <div class="mm">
+                  <img class="movie" src="Magadheera.avif" alt="Srikanth Movie" />
+                  <p>Magadheera</p>
+                </div>
+              </div>
+              
+          </div>
+          <div class="Recommended">
+            <p class="Movie">Explore Fun Activites</p>
+          </div>
+          <div class="movies-container">
+            <div class="movies">
+              <div class="mm">
+                <img class="movie" src="wonderla.avif" alt="Love Me Movie" />
+                <p>Wonderla</p>
+              </div>
+              <div class="mm">
+                <img class="movie" src="Raamoji Film.avif" alt="Raju Yadav Movie" />
+                <p>Raamouji Film City</p>
+              </div>
+              <div class="mm">
+                <img
+                  class="movie"
+                  src="salar.avif"
+                  alt="salar"
+                />
+                <p>salar</p>
+              </div>
+              <div class="mm">
+                <img class="movie" src="snow.avif" alt="Srikanth Movie" />
+                <p>Snow</p>
+              </div>
+              <div class="mm">
+                <img class="movie" src="studiotoor.avif" alt="KGF Movie" />
+                <p>Studio Tour</p>
+              </div>
+              <div class="mm">
+                <img class="movie" src="srikanth.avif" alt="Srikanth Movie" />
+                <p>Srikanth</p>
+              </div>
+              <div class="mm">
+                <img class="movie" src="day outing.avif" alt="Srikanth Movie" />
+                <p>Day Outing</p>
+              </div>
+              <div class="mm">
+                <img class="movie" src="aavesham.avif" alt="Srikanth Movie" />
+                <p>Aavesham</p>
+              </div>
+              <div class="mm">
+                <img class="movie" src="Magadheera.avif" alt="Srikanth Movie" />
+                <p>Magadheera</p>
+              </div>
+            </div>
+            
+        </div>
+        
+
+        </div>
+        <div class="Recommended">
+          <p class="Movie">Your Music Studio</p>
+        </div>
+        <div class="movies-container">
+          <div class="movies">
+            <div class="mm">
+              <img class="movie" src="11.avif" alt="Love Me Movie" />
+              <p>Samatha Illaiyaragam</p>
+            </div>
+            <div class="mm">
+              <img class="movie" src="12.avif" alt="Raju Yadav Movie" />
+              <p>Alan Walker Indian Tour</p>
+            </div>
+            <div class="mm">
+              <img
+                class="movie"
+                src="13.avif"
+                alt="salar"
+              />
+              <p>Euphoria Band Live at Xora</p>
+            </div>
+            <div class="mm">
+              <img class="movie" src="14.avif" alt="Srikanth Movie" />
+              <p>Commersial Night Ft. Dj..</p>
+            </div>
+            
+
+            <div class="mm">
+              <img class="movie" src="15.avif" alt="KGF Movie" />
+              <p>Carnatic Music Live....</p>
+            </div>
+            <div class="mm">
+              <img class="movie" src="16.avif" alt="Srikanth Movie" />
+              <p>Srikanth</p>
+            </div>
+            <div class="mm">
+              <img class="movie" src="17.avif" alt="Srikanth Movie" />
+              <p>Day Outing</p>
+            </div>
+            <div class="mm">
+              <img class="movie" src="aavesham.avif" alt="Srikanth Movie" />
+              <p>Aavesham</p>
+            </div>
+            <div class="mm">
+              <img class="movie" src="18.avif" alt="Srikanth Movie" />
+              <p>Magadheera</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section style="background: #2c2c36; color: white; padding: 20px 0;">
+  <div style="max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; flex-wrap: wrap;">
+    <div style="display: flex; align-items: center; flex-wrap: wrap;">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/circus-tent.png" width="24" style="margin-right: 10px;">
+      <span><strong>List your Show</strong> &nbsp; Got a show, event, activity or a great experience? Partner with us & get listed on BookMyShow</span>
+    </div>
+    <a href="#" style="background: #f84464; color: white; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 10px;">Contact today!</a>
+  </div>
+</section>
+
+<section style="background: #3a3a44; color: #aaa; padding: 30px 20px;">
+  <div style="display: flex; justify-content: center; gap: 100px; flex-wrap: wrap; text-align: center;">
+    <div>
+      <img src="https://img.icons8.com/ios-glyphs/30/ffffff/customer-support.png"/>
+      <div style="margin-top: 10px;">24/7 CUSTOMER CARE</div>
+    </div>
+    <div>
+      <img src="https://img.icons8.com/ios-glyphs/30/ffffff/ticket.png"/>
+      <div style="margin-top: 10px;">RESEND BOOKING CONFIRMATION</div>
+    </div>
+    <div>
+      <img src="https://img.icons8.com/ios-glyphs/30/ffffff/new-post.png"/>
+      <div style="margin-top: 10px;">SUBSCRIBE TO THE NEWSLETTER</div>
+    </div>
+  </div>
+</section>
+<footer style="background: #1b1b2d; color: #ccc; padding: 40px 20px; font-size: 14px;">
+  <div style="max-width: 1100px; margin: auto;">
+    <div style="display: flex; flex-wrap: wrap; margin-bottom: 40px;">
+      <div>
+        <h4>COUNTRIES</h4>
+        <p>Indonesia | Singapore | UAE | Sri Lanka | West Indies</p>
+      </div>
+      <div>
+        <h4>HELP</h4>
+        <p>About Us | Contact Us | Current Opening | Press Release | Sitemap | FAQs | Terms and Conditions | Privacy Policy</p>
+      </div>
+      <div>
+        <h4>BOOKMYSHOW EXCLUSIVES</h4>
+        <p>Lollapalooza India | BookAChange | Corporate Vouchers | Gift Cards | List My Show | Offers | Stream | Movie Trailers | Summer Activities</p>
+      </div>
+    </div>
+
+    <hr style="border-color: #444;">
+
+    <div style="text-align: center; margin: 30px 0;">
+      <img src="https://in.bmscdn.com/webin/common/icons/logo.svg" alt="bookmyshow logo" width="140" />
+    </div>
+
+    <div style="text-align: center; margin-bottom: 20px;">
+      <a href="#"><img src="https://img.icons8.com/ios-filled/30/cccccc/facebook--v1.png"/></a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/30/cccccc/twitter.png"/></a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/30/cccccc/instagram-new.png"/></a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/30/cccccc/youtube-play.png"/></a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/30/cccccc/pinterest--v1.png"/></a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/30/cccccc/linkedin.png"/></a>
+    </div>
+
+    <div style="text-align: center; color: #888; font-size: 12px;">
+      Copyright 2025 © Bigtree Entertainment Pvt. Ltd. All Rights Reserved. <br/>
+      Unauthorized use is prohibited and punishable by law.
+    </div>
+  </div>
+</footer>
+
+    </body>
+  </html>
